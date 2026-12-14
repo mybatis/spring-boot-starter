@@ -16,7 +16,7 @@
 package org.mybatis.spring.boot.test.autoconfigure;
 
 import org.springframework.boot.test.context.SpringBootTestContextBootstrapper;
-import org.springframework.core.annotation.AnnotatedElementUtils;
+import org.springframework.test.context.TestContextAnnotationUtils;
 import org.springframework.test.context.TestContextBootstrapper;
 
 /**
@@ -30,7 +30,7 @@ class MybatisTestContextBootstrapper extends SpringBootTestContextBootstrapper {
 
   @Override
   protected String[] getProperties(Class<?> testClass) {
-    MybatisTest annotation = AnnotatedElementUtils.getMergedAnnotation(testClass, MybatisTest.class);
+    MybatisTest annotation = TestContextAnnotationUtils.findMergedAnnotation(testClass, MybatisTest.class);
     return (annotation != null) ? annotation.properties() : null;
   }
 

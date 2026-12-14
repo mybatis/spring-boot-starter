@@ -17,8 +17,10 @@ package org.mybatis.spring.boot.test.autoconfigure;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
@@ -49,6 +51,17 @@ class MybatisTestCustomFilterIntegrationTest {
   @Test
   void testExcludeFilter() {
     assertThat(service).isNull();
+  }
+
+  @Nested
+  class NestedTests {
+
+    @Test
+    void inheritsIncludeAndExcludeFilters(@Autowired ApplicationContext context) {
+      assertThat(context.getBeansOfType(ExampleComponent.class)).hasSize(1);
+      assertThat(context.getBeansOfType(ExampleService.class)).isEmpty();
+    }
+
   }
 
 }

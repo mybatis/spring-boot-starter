@@ -20,7 +20,7 @@ import java.util.Set;
 import org.springframework.boot.context.TypeExcludeFilter;
 import org.springframework.boot.test.context.filter.annotation.AnnotationCustomizableTypeExcludeFilter;
 import org.springframework.context.annotation.ComponentScan;
-import org.springframework.core.annotation.AnnotatedElementUtils;
+import org.springframework.test.context.TestContextAnnotationUtils;
 
 /**
  * {@link TypeExcludeFilter} for {@link MybatisTest @MybatisTest}.
@@ -33,7 +33,7 @@ class MybatisTypeExcludeFilter extends AnnotationCustomizableTypeExcludeFilter {
   private final MybatisTest annotation;
 
   MybatisTypeExcludeFilter(Class<?> testClass) {
-    this.annotation = AnnotatedElementUtils.getMergedAnnotation(testClass, MybatisTest.class);
+    this.annotation = TestContextAnnotationUtils.findMergedAnnotation(testClass, MybatisTest.class);
   }
 
   @Override
