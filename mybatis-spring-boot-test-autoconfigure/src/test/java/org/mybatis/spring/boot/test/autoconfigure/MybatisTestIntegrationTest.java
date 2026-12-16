@@ -22,6 +22,7 @@ import java.util.Map;
 
 import org.apache.ibatis.session.SqlSession;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.NoSuchBeanDefinitionException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -92,6 +93,17 @@ class MybatisTestIntegrationTest {
   void didNotInjectExampleComponent() {
     Assertions.assertThrows(NoSuchBeanDefinitionException.class,
         () -> this.applicationContext.getBean(ExampleComponent.class));
+  }
+
+  @Nested
+  class NestedTests {
+
+    @Test
+    void inheritsSchemaAndTypeAliases(@Autowired SqlSession session) {
+      session.insert("saveSample", Map.of("id", 1, "name", "nested"));
+      assertThat(session.getMapper(SampleMapper.class).findByName("nested").getId()).isEqualTo(1L);
+    }
+
   }
 
 }
