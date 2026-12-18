@@ -27,7 +27,7 @@ jobs:
       matrix:
         cache: [maven]
         distribution: ['zulu']
-        java: [21, 25]
+        java: [27]
         os: [macos-latest, ubuntu-latest, windows-latest]
       fail-fast: false
       max-parallel: 5
