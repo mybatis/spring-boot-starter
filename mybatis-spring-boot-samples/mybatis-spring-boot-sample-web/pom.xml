@@ -28,6 +28,9 @@
   <name>mybatis-spring-boot-sample-web</name>
   <properties>
     <module.name>org.mybatis.spring.boot.sample.web</module.name>
+
+    <!-- Jacoco minimum code coverage -->
+    <jacoco.minimum.coverage>0.22</jacoco.minimum.coverage>
   </properties>
   <dependencies>
     <dependency>

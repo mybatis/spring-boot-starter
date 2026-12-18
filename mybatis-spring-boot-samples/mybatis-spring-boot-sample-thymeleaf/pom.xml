@@ -28,6 +28,9 @@
   <name>mybatis-spring-boot-sample-thymeleaf</name>
   <properties>
     <module.name>org.mybatis.spring.boot.sample.thymeleaf</module.name>
+
+    <!-- Jacoco minimum code coverage -->
+    <jacoco.minimum.coverage>0.27</jacoco.minimum.coverage>
   </properties>
   <dependencies>
     <dependency>

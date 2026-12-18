@@ -28,6 +28,9 @@
   <name>mybatis-spring-boot-sample-annotation</name>
   <properties>
     <module.name>org.mybatis.spring.boot.sample.annotation</module.name>
+
+    <!-- Jacoco minimum code coverage -->
+    <jacoco.minimum.coverage>0.23</jacoco.minimum.coverage>
   </properties>
   <dependencies>
     <dependency>

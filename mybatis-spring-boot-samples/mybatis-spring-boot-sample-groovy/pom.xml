@@ -31,6 +31,9 @@
     <groovy.version>6.0.1</groovy.version>
     <sourceDirectory>${project.basedir}/src/main/groovy</sourceDirectory>
     <testSourceDirectory>${project.basedir}/src/test/groovy</testSourceDirectory>
+
+    <!-- Jacoco minimum code coverage -->
+    <jacoco.minimum.coverage>0.19</jacoco.minimum.coverage>
   </properties>
 
   <dependencyManagement>
