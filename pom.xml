@@ -154,7 +154,7 @@
 
   <repositories>
     <repository>
-      <id>central</id>
+      <id>central-snapshot</id>
       <name>Central Snapshots Repository</name>
       <url>https://central.sonatype.com/repository/maven-snapshots/</url>
     </repository>
