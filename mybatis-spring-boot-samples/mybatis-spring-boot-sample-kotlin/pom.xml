@@ -21,7 +21,7 @@
   <parent>
     <groupId>org.mybatis.spring.boot</groupId>
     <artifactId>mybatis-spring-boot-samples</artifactId>
-    <version>4.1.1-SNAPSHOT</version>
+    <version>4.2.0-SNAPSHOT</version>
   </parent>
   <artifactId>mybatis-spring-boot-sample-kotlin</artifactId>
   <packaging>jar</packaging>
@@ -29,6 +29,9 @@
   <properties>
     <module.name>org.mybatis.spring.boot.sample.kotlin</module.name>
     <kotlin.version>2.5.0</kotlin.version>
+
+    <!-- Jacoco minimum code coverage -->
+    <jacoco.minimum.coverage>0.23</jacoco.minimum.coverage>
   </properties>
   <dependencies>
     <dependency>
