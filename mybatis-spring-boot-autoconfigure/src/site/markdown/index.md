@@ -119,6 +119,15 @@ You may want to specify a custom annotation or a marker interface for scanning. 
 
 The MyBatis-Spring-Boot-Starter will not start the scanning process if it finds at least one `MapperFactoryBean` in the Spring's context so if you want to stop the scanning at all you should register your mappers explicitly with `@Bean` methods.
 
+If your application has no mapper interfaces (e.g. it uses only mapper XML files through the `SqlSession`), the scanning finds nothing and
+a warning `No MyBatis mapper was found in '[...]' package. Please check your configuration.` is logged at startup.
+In this case the warning is harmless, and you can suppress it by changing the log level of the scanner:
+
+```properties
+# application.properties
+logging.level.org.mybatis.spring.mapper.ClassPathMapperScanner=error
+```
+
 
 ## Using an SqlSession
 
